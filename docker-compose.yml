@@ -1,0 +1,50 @@
+version: "3.7"
+
+services:
+  web:
+    image: italoc/php53
+    container_name: php53-web
+    volumes:
+      - ./php:/var/www/html
+    ports:
+      - "8080:80"
+    depends_on:
+      - db
+    networks:
+      - phpnet
+
+  db:
+    image: mysql:5.5
+    container_name: php53-mysql
+    restart: always
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes" # mengizinkan root tanpa password
+      MYSQL_DATABASE: sadardosa # nama database
+      MYSQL_USER: user # user untuk aplikasi
+      MYSQL_PASSWORD: "password" # password kosong
+    ports:
+      - "3307:3306"
+    networks:
+      - phpnet
+    volumes:
+      - db_data:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: php53-phpmyadmin
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      PMA_USER: user
+      PMA_PASSWORD: "password"
+    depends_on:
+      - db
+    networks:
+      - phpnet
+
+networks:
+  phpnet:
+
+volumes:
+  db_data:

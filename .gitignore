@@ -1,0 +1,10 @@
+# PHP uploads
+php/uploads/
+
+# MySQL data volume
+mysql/
+
+# OS
+.DS_Store
+Thumbs.db
+*.log
